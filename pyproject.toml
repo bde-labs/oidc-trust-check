@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oidc-trust-check"
+version = "0.1.0"
+description = "Check AWS IAM OIDC trust policies for risky CI identity restrictions."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["oidc", "aws", "iam", "security", "ci"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Security", "Environment :: Console"]
+dependencies = []
+
+[project.scripts]
+oidc-trust-check = "oidc_trust_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/oidc-trust-check"
+Repository = "https://github.com/bde-labs/oidc-trust-check"
+Issues = "https://github.com/bde-labs/oidc-trust-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["oidc_trust_check*"]

@@ -1,0 +1,30 @@
+{
+  "Role": {
+    "Path": "/",
+    "RoleName": "example-deploy",
+    "RoleId": "AROAEXAMPLEEXAMPLE01",
+    "Arn": "arn:aws:iam::123456789012:role/example-deploy",
+    "CreateDate": "2026-11-20T15:00:00+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+          },
+          "Action": "sts:AssumeRoleWithWebIdentity",
+          "Condition": {
+            "StringEquals": {
+              "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+            },
+            "StringLike": {
+              "token.actions.githubusercontent.com:sub": "repo:example-org/*"
+            }
+          }
+        }
+      ]
+    },
+    "MaxSessionDuration": 3600
+  }
+}
